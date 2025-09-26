@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-argo-application
+  namespace: argocd
+
+spec:
+  project: default
+  source:
+    repoURL: https://code.is.sa/playground/devops/gitops.git 
+    targetRevision: HEAD
+    path: manifests/nginx
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: myapp
+
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true
+    automated:
+      selfHeal: true
+      prune: true
